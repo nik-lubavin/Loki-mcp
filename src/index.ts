@@ -4,13 +4,12 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import axios from "axios";
 
-const LOKI_URL_PROD = "https://grafana.fungamer.io/grafana/api/datasources/proxy/uid/loki";
-const LOKI_URL = process.env.LOKI_URL ?? LOKI_URL_PROD;
+const LOKI_URL = process.env.LOKI_URL;
 const LOKI_USER = process.env.LOKI_USER;
 const LOKI_PASSWORD = process.env.LOKI_PASSWORD;
 
-if (!LOKI_USER || !LOKI_PASSWORD) {
-  console.error("LOKI_USER and LOKI_PASSWORD environment variables are required");
+if (!LOKI_USER || !LOKI_PASSWORD || !LOKI_URL) {
+  console.error("LOKI_USER, LOKI_PASSWORD, and LOKI_URL environment variables are required");
   process.exit(1);
 }
 
